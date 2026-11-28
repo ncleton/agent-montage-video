@@ -92,11 +92,27 @@ export async function studioClock(context, scenario) {
 // qui commande ne veut pas voir dans le tutoriel (Nicolas, Retake du 28/11/2026 sur le bandeau des Plans de tournée :
 // « supprime ce message »). Le plus petit élément dont le texte commence ainsi est masqué dès qu'il apparaît ; la page
 // se met en page sans lui, comme s'il n'existait pas. Contrôle et tournage le masquent de la même façon.
+// La remontée s'arrête avant un bloc qui contient un champ de saisie absent du message (28/11/2026 : le panneau
+// « Comptes connectés » d'Achille partage le pied du chat avec la zone « Écrire à Achille… », qui doit rester).
 export async function studioHide(context, scenario) {
+  // scenario.hideSelectors : blocs retirés par sélecteur CSS, quand le message n'a pas de texte de tête sûr (panneau
+  // « Comptes connectés » du chat d'Achille et ses voyants « Nextcloud indisponible », revue de Nicolas du 28/11/2026 :
+  // aucun message d'erreur à l'image).
+  const selectors = (scenario.hideSelectors ?? []).filter(Boolean);
+  if (selectors.length) {
+    await context.addInitScript((css) => {
+      // Feuille adoptée : la page (React, Next.js) remplace son <head> à l'hydratation et retirerait une balise <style>.
+      const sheet = new CSSStyleSheet();
+      sheet.replaceSync(css);
+      document.adoptedStyleSheets = [...document.adoptedStyleSheets, sheet];
+    }, selectors.map((s) => s + "{display:none!important}").join("\n"));
+  }
   const texts = (scenario.hideTexts ?? []).filter(Boolean);
   if (!texts.length) return;
   await context.addInitScript((wanted) => {
     let queued = false;
+    const FIELDS = "textarea, input, select, [contenteditable=true]";
+    const fields = (el) => el.querySelectorAll(FIELDS).length;
     const sweep = () => {
       queued = false;
       if (!document.body) return;
@@ -106,7 +122,7 @@ export async function studioHide(context, scenario) {
         if (!start || !wanted.some((w) => start.startsWith(w))) continue;
         let el = n.parentElement;
         // Remonter jusqu'au bloc du message : son texte entier commence encore ainsi, son parent non.
-        while (el.parentElement && el.parentElement !== document.body && wanted.some((w) => el.parentElement.innerText.trim().startsWith(w))) el = el.parentElement;
+        while (el.parentElement && el.parentElement !== document.body && fields(el.parentElement) === fields(el) && wanted.some((w) => el.parentElement.innerText.trim().startsWith(w))) el = el.parentElement;
         if (el.style.display !== "none") el.style.setProperty("display", "none", "important");
       }
     };

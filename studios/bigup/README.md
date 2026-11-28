@@ -208,3 +208,25 @@ comprennent tout de suite l'importance des filtres et des zones. »
   « Ajouter à mes prospects » l'ajoute sous son nom légal (ETABLISSEMENTS GALLIOT) : la remise en état retire tout
   prospect ajouté depuis le début de la commande, contrôle des écrans compris.
 
+
+## Ajouts du 28/11/2026 au soir (commande ord_fcb003d92fe7fc1f837f, revue Retake de Nicolas sur la Prospection)
+
+- Chargé d'affaires du client du prospect en or : Gaël Verger par défaut (`seed/seed_gold_client.py [--owner studio-gael]`).
+  Nicolas, revue du 28/11 : « Choisis un membre qui a une photo ». Thibaut Gourlin et Adrien Hirchi n'ont dans Slack que
+  l'avatar par défaut à leur initiale (`data/ao/agents/personnes`), que Bigup affiche tel quel. `seed/feu_vert.mjs` donne
+  le feu vert avec le compte du chargé d'affaires nommé dans `data/studio-owners.json`.
+- Vrai transfert filmé (« montre l'animation après ») : Bigup joue l'animation d'Achille qui porte la fiche dans la boîte aux
+  lettres du collègue (environ 5 s), passe au prospect suivant et affiche « Fiche transférée à … ». Le transfert écrit dans
+  `lead_platform.selections` (et crée la sélection, le partage et le livret du destinataire) : le dossier de la commande garde
+  `work/transfert-studio.py save|restore`, appelé avant et après chaque session par `work/tourner.sh`.
+- Chat d'Achille ouvert à l'image : le panneau « Comptes connectés » (« Le serveur de recherche ne répond pas ») et les voyants
+  « Nextcloud indisponible », « Connexion requise » se retirent par `"hideSelectors": [".agent-chat .ac-accounts",
+  ".agent-chat .ac-meta-toggles"]` (scripts/studio_chrome.mjs, feuille adoptée que l'hydratation de Next.js ne retire pas).
+  `hideTexts` ne convient pas ici : le panneau partage le pied du chat avec la zone de saisie. Sans compte de modèle relié,
+  la zone « Écrire à Achille… » reste désactivée : on montre une question proposée au survol, sans l'envoyer.
+- Filtre Type : `{"action": "select", "value": "gold"}` sur `.hj-prospects select` (n° 1) affiche « Gold · 1 » et ne garde que
+  TECOBAT ; la sélection porte maintenant la boîte de la liste (encadré possible). Remettre `"all"` avant d'ouvrir une autre
+  fiche de la liste.
+- Après « Fermer le livre », la liste des Prospects revient défilée dans sa case, puis remonte d'un coup quand on vise
+  « Ajouter » : fermer la fiche au début de la phrase et cliquer sur « clique », pas sur « Ajouter ».
+

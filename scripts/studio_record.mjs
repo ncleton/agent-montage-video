@@ -297,7 +297,8 @@ for (const [i, step] of (scenario.steps ?? []).entries()) {
       }
       // Une touche de navigation (Échap, flèches, Entrée) n'est pas une frappe : la caméra ne la suit pas.
       case "press": await page.keyboard.press(step.key); events.push({ type: "press", key: step.key, timeMs: (now() - t0) * 1000 }); break;
-      case "select": { const loc = await pointAt(step.target); await loc.selectOption(step.value); events.push({ type: "click", timeMs: (now() - t0) * 1000 }); break; }
+      // La boîte de la liste déroulante accompagne le choix : un encadré ou la caméra peut montrer la valeur choisie.
+      case "select": { const loc = await pointAt(step.target); await loc.selectOption(step.value); const box = await boxOf(loc); events.push({ type: "click", timeMs: (now() - t0) * 1000, ...(box ? { box } : {}) }); break; }
       case "scroll": {
         if (step.target) await pointAt(step.target);
         const total = step.y ?? 600, n = Math.max(12, Math.round(Math.abs(total) / 25));
