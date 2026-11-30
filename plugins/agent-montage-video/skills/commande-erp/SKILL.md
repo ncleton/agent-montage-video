@@ -77,6 +77,28 @@ par la personne. Tu l'exécutes ici, avec les outils de ce dépôt, et tu ne re�
   dans le résumé. Ouvrir Retake ou préparer une relecture n'est jamais une commande : le lien de relecture sort de
   chaque publication.
 
+## Vidéo d'un cours : des parties avec des coupures naturelles
+
+Formation joue la vidéo d'un cours partie par partie. À la fin de chaque partie du cours, elle fond le son et l'image
+pendant 0,7 s, met la vidéo en pause, montre les points à retenir et reprend sur Continuer (RossiniERP#568). Nicolas,
+30/11/2026 : « il faut prévoir de base les vidéos en parties pour les formations et prévoir des coupures naturelles dès
+la conception ». Un bon dont les décisions décrivent des parties (« Partie 2 · … ») ou demandent des « Coupures
+naturelles » est une telle vidéo.
+
+- Le scénario suit les parties du bon, dans leur ordre et avec leurs titres. Chaque partie finit sur la phrase donnée
+  par le bon.
+- Un passage de voix ne chevauche jamais deux parties. `cap_pauses.py` raccourcit les silences à l'intérieur d'un
+  passage et ne touche donc jamais une fin de partie.
+- Fin de partie : après le dernier mot, au moins 1,2 s de silence sur une image immobile. La caméra est au repos (ni
+  zoom ni déplacement), le curseur ne bouge pas, il n'y a ni transition ni sous-titre, et la musique s'est éteinte avant.
+- Début de la partie suivante : son titre (carton du style ou titre posé sur l'écran), puis une première phrase qui se
+  comprend seule, sans « ensuite » ni « comme on vient de le voir ».
+- `chapitres.txt` donne les parties.
+- Le résumé de `report finish` contient une ligne « Parties : » avec, pour chaque partie, « N · titre : début–fin »
+  en secondes, au dixième. La fin est la dernière image immobile, et elle est aussi le début de la partie suivante.
+  Mesurer ces temps sur la vidéo rendue et son SRT, jamais sur le scénario.
+- Une version définitive ou une correction Retake garde les mêmes parties et leurs fins, et redonne les nouveaux temps.
+
 ## Questions : une seule série, à la personne
 
 Aucune question à un autre agent, jamais. Une décision qu'aucune valeur par défaut ne règle et qui change la vidéo
@@ -92,6 +114,8 @@ est refusée : appliquer alors l'hypothèse la plus prudente et la citer dans le
 3. La vérification image par image ne trouve aucune image isolée.
 4. Chaque fait montré vient d'une source du bon ; rien n'est inventé.
 5. Chaque critère ajouté au bon a sa mesure.
+6. Vidéo d'un cours en parties : à chaque fin de partie, le SRT n'a aucune réplique dans les 1,2 dernières secondes, et
+   la vérification image par image montre une image immobile sur ce silence.
 
 ## Cas d'échec
 
