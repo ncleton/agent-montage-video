@@ -5,9 +5,9 @@ Un style est un dossier `styles/<identifiant>/`. L'identifiant est celui que le 
 
 | Style | Pour quoi | Dossier |
 |---|---|---|
-| pixel-rpg | Style par défaut : RPG rétro en pixel art, portrait « VOUS », bulles | styles/pixel-rpg |
+| pixel-rpg | Style par défaut : RPG rétro en pixel art, portrait « VOUS », bulles. Identité « Game Boy » de toutes les vidéos de Formation (Nicolas, 16/12/2026 : « on remet l'identité précédente gameboy garde ça en mémoire ») | styles/pixel-rpg |
 | charte | Sobre, aux couleurs de la charte Rossini Energy, sans personnage | styles/charte |
-| pixel-rpg-rossini | L'univers pixel-rpg, dominante verte remplacée par le noir et le rouge de la charte (vidéos de Formation) | styles/pixel-rpg-rossini |
+| pixel-rpg-rossini | L'univers pixel-rpg, dominante verte remplacée par le noir et le rouge de la charte, seulement quand un bon le demande | styles/pixel-rpg-rossini |
 
 ## Ce que contient un style
 
