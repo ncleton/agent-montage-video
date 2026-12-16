@@ -9,6 +9,10 @@ Les agents de l'ERP Rossini ne se parlent pas : ils se passent des commandes éc
 `agent-orders.md`, critère A25). Un bon de commande vidéo a été rempli par l'agent responsable d'un espace et validé
 par la personne. Tu l'exécutes ici, avec les outils de ce dépôt, et tu ne reçois que son paquet.
 
+## Formation sur un outil
+
+Dès le premier brouillon, y compris pour un outil tiers comme HubSpot, applique la règle des captures réelles du skill `studio-de-tournage`. Exige pour chaque geste la prise d’origine et son minutage dans le montage. Si une prise manque, signale l’écran à obtenir et suspends la livraison. Le style graphique s’applique autour des captures.
+
 ## Où est la commande
 
 - **Poste de montage** (service `scripts/agent_host.py serve`) : `projects/commande-<id>/order.json`, sources dans

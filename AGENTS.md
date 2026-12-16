@@ -29,6 +29,14 @@ Codex dans ce dépôt et bloque la veille pendant le travail.
 - Configuration et jeton : `~/.config/montage-video/agent-host.json` (droits 600), jamais dans le dépôt.
   État : `scripts/install_agent_host.sh --check`. Journal : `~/Library/Logs/rossini-agent-host.log`.
 
+## Captures réelles obligatoires pour toute formation sur un outil
+
+Nicolas, 16/12/2026, « si on fait une formation sur un outil on doit voir des captures réelles de l'outil ! »
+
+- Règle impérative dès le premier brouillon, pour les outils internes et tiers, dont HubSpot. Chaque geste enseigné montre l’écran réel, la commande utilisée et le résultat lisible. Vérifier la version, le rôle et la configuration. Utiliser des exemples fictifs réalistes et complets dans le vrai logiciel.
+- Le style Game Boy habille les prises. Ne jamais remplacer l’interface par des dessins, des maquettes, une reconstitution, du texte ou des écrans générés.
+- Avant toute remise, comparer chaque passage du rendu à sa capture d’origine et relever le minutage. Si une prise manque, poursuivre la préparation du scénario et signaler précisément l’écran ou l’accès manquant. Suspendre la livraison du support jusqu’à la prise réelle et à sa vérification.
+
 ## Styles des vidéos
 
 Chaque style vit dans `styles/<identifiant>/` (README, assets et leurs licences, primitives). Le style

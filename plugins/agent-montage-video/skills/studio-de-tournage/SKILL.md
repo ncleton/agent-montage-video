@@ -1,14 +1,17 @@
 ---
 name: studio-de-tournage
-description: Créer le studio de tournage d'un outil web que nous avons construit (copie locale avec compte de démonstration aux droits de base, entreprises réelles, personnes et rendez-vous fictifs, aucun accès de production), puis tourner et monter un tutoriel d'interface 4K qui met l'interface en valeur - Playwright, zoom automatique sur chaque geste, curseur, sous-titres, voix. Utiliser pour toute vidéo de prise en main ou de formation d'un outil de l'ERP Rossini (Bigup, Rossini CRM, Appels d'offres, Formation, Administration, Plane, outil futur), pour une commande « tutoriel d'interface » d'Apolline, ou quand on demande de « filmer » un outil. Pas pour un enregistrement d'écran déjà fourni (openvid-interface-video) ni pour un film sans interface (motion-explainer).
+description: Créer le studio de tournage d'un outil web que nous avons construit (copie locale avec compte de démonstration aux droits de base, entreprises réelles, personnes et rendez-vous fictifs, aucun accès de production), puis tourner et monter un tutoriel d'interface 4K qui met l'interface en valeur - Playwright, zoom automatique sur chaque geste, curseur, sous-titres, voix. Utiliser pour toute formation sur un outil interne ou tiers (HubSpot, Bigup, Rossini CRM, Appels d'offres, Formation, Administration, Plane, outil futur), pour une commande « tutoriel d'interface » d'Apolline, ou quand on demande de « filmer » un outil. Pas pour un enregistrement d'écran déjà fourni (openvid-interface-video) ni pour un film sans interface (motion-explainer).
 ---
 
 # Studio de tournage
 
-Un tutoriel d'interface se tourne toujours dans un studio : une copie locale de l'outil, sur le poste de montage,
-où l'on peut tout cliquer sans risque. On ne filme jamais l'outil en production ni avec un vrai compte.
+## Captures réelles obligatoires
 
-## Les règles du studio, les mêmes pour chaque outil
+Pour chaque geste enseigné, montre la commande et le résultat lisible dans le vrai logiciel. Dès le premier brouillon, le style Game Boy habille les prises. Les dessins, maquettes et écrans générés ne remplacent jamais l’interface. Avant la remise, compare le rendu aux prises et relève le minutage de chaque geste. Si une capture manque, signale le passage à filmer et suspends la livraison.
+
+Pour un logiciel tiers comme HubSpot, filme le portail de démonstration autorisé de l’éditeur ou utilise les captures réelles fournies après vérification de leur actualité. Vérifie le rôle, les règles actives et les libellés. Renseigne les exemples fictifs dans le logiciel lui-même.
+
+## Studio local pour les outils internes
 
 1. **Même code que la production** : le commit déployé de l'outil, construit et lancé en local. Ce que voit la
    vidéo est ce que l'équipe verra.
